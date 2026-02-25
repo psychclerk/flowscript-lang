@@ -1,0 +1,30 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment
+.env
+*.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# PHP
+*.cache
+.phpunit.result.cache
+/coverage/
+
+# Build output
+/public/assets/build/
+
+# Logs
+*.log
+/storage/logs/
+
+# Generated files (keep examples, not output)
+/generated/

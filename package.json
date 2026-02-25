@@ -1,0 +1,14 @@
+{
+    "name": "flowscript-ide",
+    "version": "1.0.0",
+    "description": "FlowScript MVP - Web IDE dev server",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js 3000"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "license": "MIT"
+}
