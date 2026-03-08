@@ -1,0 +1,6 @@
+include README.md
+include LICENSE
+include CONTRIBUTING.md
+include requirements.txt
+recursive-include lb2python *.lark
+recursive-include examples *.bas

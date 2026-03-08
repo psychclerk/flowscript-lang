@@ -1,0 +1,33 @@
+// Liberty BASIC v4 Grammar
+
+?start: program
+
+program: statement*
+
+?statement: let_stmt | print_stmt | end_stmt | comment_stmt
+
+let_stmt: "LET"? IDENTIFIER "=" expression
+print_stmt: "PRINT" expression? | "?" expression?
+end_stmt: "END"
+comment_stmt: COMMENT
+
+// Comments and whitespace
+%import common.NEWLINE
+%import common.WS
+%ignore WS
+%ignore NEWLINE
+
+COMMENT: /REM[^\n]*/i | /![^\n]*/ | /'[^\n]*/
+
+// Expression
+?expression: additive
+additive: multiplicative | additive "+" multiplicative | additive "-" multiplicative
+multiplicative: power | multiplicative "*" power | multiplicative "/" power
+power: unary | power "^" unary
+unary: primary | "+" unary | "-" unary | "NOT" unary
+primary: NUMBER | STRING | IDENTIFIER | "(" expression ")"
+
+// Tokens
+NUMBER: /-?\d+(\.\d+)?/ | /-?\.\d+/
+STRING: /\"[^\"]*\"/
+IDENTIFIER: /[a-zA-Z_][a-zA-Z0-9_]*/
